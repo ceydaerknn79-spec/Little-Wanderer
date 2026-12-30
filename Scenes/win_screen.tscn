@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://c8vke76gtyw5a"]
+
+[ext_resource type="Script" uid="uid://csv3wb8lk20q" path="res://Scenes/win_screen.gd" id="1_l5sol"]
+[ext_resource type="Texture2D" uid="uid://cxpi4bsgg3vpe" path="res://Assets/Background/Alacakaranlıkta küçük gezgin.png" id="2_a00f1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b14k2"]
+bg_color = Color(0.42745098, 0.5137255, 0.3019608, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.78431374, 0.80784315, 0.627451, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="WinScreen" type="Control" unique_id=449839871]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l5sol")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1636996578]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_a00f1")
+expand_mode = 1
+
+[node name="Button" type="Button" parent="." unique_id=1595003209]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -114.0
+offset_top = 43.5
+offset_right = 115.0
+offset_bottom = 93.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7882353, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_b14k2")
+text = "YENİDEN OYNA"
+
+[node name="Label" type="Label" parent="." unique_id=1466082185]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -330.0
+offset_top = -193.0
+offset_right = 333.0
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7882353, 1)
+theme_override_font_sizes/font_size = 48
+text = "TEBRİKLER!
+
+Oyunu tamamladın."
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

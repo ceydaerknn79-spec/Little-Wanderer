@@ -1,0 +1,295 @@
+[gd_scene format=4 uid="uid://dmk3s5f2mg8ay"]
+
+[ext_resource type="PackedScene" uid="uid://w7m6tehvvy3g" path="res://Scenes/Prefabs/player.tscn" id="1_3xfg0"]
+[ext_resource type="PackedScene" uid="uid://bfmh3fm2de78o" path="res://Scenes/Prefabs/Coin.tscn" id="2_lndkr"]
+[ext_resource type="Script" uid="uid://g6oa1rfikatd" path="res://Scripts/GameManager.gd" id="3_7qsfn"]
+[ext_resource type="Texture2D" uid="uid://jaegp53ccc7w" path="res://Assets/Spritesheet/platformPack_tilesheet.png" id="4_ri2yq"]
+[ext_resource type="PackedScene" uid="uid://cyti38f0lagf2" path="res://Scenes/Prefabs/LevelFinishDoor.tscn" id="5_peesg"]
+[ext_resource type="FontFile" uid="uid://qgc4vi5osk7v" path="res://Assets/Fonts/Star Choco.ttf" id="6_aitf4"]
+[ext_resource type="PackedScene" uid="uid://c8vke76gtyw5a" path="res://Scenes/win_screen.tscn" id="6_lndkr"]
+[ext_resource type="Script" uid="uid://domyi75bwl5ad" path="res://Scripts/GameUI.gd" id="7_kqysg"]
+[ext_resource type="Texture2D" uid="uid://d4mubx7mfxp4v" path="res://Assets/Background/Pastel Gün Batımı Orman Manzarası-3.png" id="9_lndkr"]
+[ext_resource type="PackedScene" uid="uid://bbcam73xgfhpo" path="res://Scenes/Prefabs/enemy.tscn" id="10_7qsfn"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rndpx"]
+texture = ExtResource("4_ri2yq")
+texture_region_size = Vector2i(64, 64)
+0:5/0 = 0
+0:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 0, 16, 0, 32, 32, -32, 32)
+5:1/0 = 0
+5:0/0 = 0
+1:5/0 = 0
+1:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, -32, -32, 32, -32, 32, 32)
+
+[sub_resource type="TileSet" id="TileSet_2fcbi"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_rndpx")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gs0qk"]
+texture = ExtResource("4_ri2yq")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 32, 32, 32, 32, -32, -32, -32)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 16, -32, 16)
+0:2/0/physics_layer_0/polygon_0/one_way = true
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 0, -32, 0)
+4:0/0 = 0
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+5:0/0 = 0
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:5/0 = 0
+2:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:3/0 = 0
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:4/0 = 0
+0:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:5/0 = 0
+4:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:5/0 = 0
+3:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+3:4/0 = 0
+3:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+4:4/0 = 0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_ywwrl"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_gs0qk")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3xfg0"]
+atlas = ExtResource("4_ri2yq")
+region = Rect2(462.546, 143.99994, 35.636353, 32)
+
+[node name="Level_02" type="Node2D" unique_id=921856342]
+
+[node name="Player" parent="." unique_id=12120992 instance=ExtResource("1_3xfg0")]
+z_index = 1
+position = Vector2(150, 318)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=740537656]
+position = Vector2(16, 36)
+limit_left = 0
+limit_right = 4823
+limit_bottom = 915
+limit_smoothed = true
+position_smoothing_enabled = true
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.4
+drag_top_margin = 0.4
+drag_right_margin = 0.4
+drag_bottom_margin = 0.4
+editor_draw_limits = true
+editor_draw_drag_margin = true
+
+[node name="Coins" type="Node2D" parent="." unique_id=1552922575]
+
+[node name="Coin" parent="Coins" unique_id=1424576706 instance=ExtResource("2_lndkr")]
+position = Vector2(413, 411)
+
+[node name="Coin2" parent="Coins" unique_id=972525271 instance=ExtResource("2_lndkr")]
+position = Vector2(535, 290)
+
+[node name="Coin3" parent="Coins" unique_id=749023970 instance=ExtResource("2_lndkr")]
+position = Vector2(665, 167)
+
+[node name="Coin4" parent="Coins" unique_id=2083981548 instance=ExtResource("2_lndkr")]
+position = Vector2(734, 340)
+
+[node name="Coin5" parent="Coins" unique_id=1608419309 instance=ExtResource("2_lndkr")]
+position = Vector2(891, 156)
+
+[node name="Coin6" parent="Coins" unique_id=711107695 instance=ExtResource("2_lndkr")]
+position = Vector2(1316, 264)
+
+[node name="Coin7" parent="Coins" unique_id=2134489035 instance=ExtResource("2_lndkr")]
+position = Vector2(2072, 284)
+
+[node name="Coin8" parent="Coins" unique_id=1677375680 instance=ExtResource("2_lndkr")]
+position = Vector2(1632, 416)
+
+[node name="Coin9" parent="Coins" unique_id=911572653 instance=ExtResource("2_lndkr")]
+position = Vector2(2844, 158)
+
+[node name="Coin10" parent="Coins" unique_id=594729800 instance=ExtResource("2_lndkr")]
+position = Vector2(3559, 293)
+
+[node name="Coin11" parent="Coins" unique_id=1602033961 instance=ExtResource("2_lndkr")]
+position = Vector2(3746, 418)
+
+[node name="Coin12" parent="Coins" unique_id=1494539742 instance=ExtResource("2_lndkr")]
+position = Vector2(2975, 534)
+
+[node name="Coin13" parent="Coins" unique_id=1981793847 instance=ExtResource("2_lndkr")]
+position = Vector2(4440, 434)
+
+[node name="Coin14" parent="Coins" unique_id=727481408 instance=ExtResource("2_lndkr")]
+position = Vector2(4251, 340)
+
+[node name="Coin15" parent="Coins" unique_id=1100381292 instance=ExtResource("2_lndkr")]
+position = Vector2(4441, 153)
+
+[node name="Coin16" parent="Coins" unique_id=1344803585 instance=ExtResource("2_lndkr")]
+position = Vector2(2207, 594)
+
+[node name="GameManager" type="Node2D" parent="." unique_id=1652556549]
+script = ExtResource("3_7qsfn")
+
+[node name="Level" type="Node2D" parent="." unique_id=1588912864]
+
+[node name="Traps" type="TileMapLayer" parent="Level" unique_id=222516009 groups=["Traps"]]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAQAAcAAAAAAAUAAAAPAAcAAAAAAAUAAAAOAAcAAAAAAAUAAAANAAcAAAAAAAUAAAAMAAcAAAAAAAUAAAASAAcAAAAAAAUAAAARAAcAAAAAAAUAAAAVAAkAAAABAAUAAAAWAAkAAAABAAUAAAAXAAkAAAABAAUAAAAYAAkAAAABAAUAAAAZAAkAAAABAAUAAAAaAAkAAAABAAUAAAAbAAkAAAABAAUAAAAcAAkAAAABAAUAAAAdAAkAAAABAAUAAAAgAAkAAAABAAUAAAAfAAkAAAABAAUAAAAeAAkAAAABAAUAAAAjAAkAAAAAAAUAAAAkAAkAAAAAAAUAAAAlAAkAAAAAAAUAAAAmAAkAAAAAAAUAAAAnAAkAAAAAAAUAAAAoAAkAAAAAAAUAAAApAAkAAAAAAAUAAAAqAAkAAAAAAAUAAAArAAkAAAAAAAUAAAAsAAkAAAAAAAUAAAAiAAQAAAAAAAUAAAAjAAQAAAAAAAUAAAA7AAcAAAABAAUAAAA8AAcAAAABAAUAAAA9AAcAAAABAAUAAAA+AAcAAAABAAUAAAA/AAcAAAABAAUAAABHAAkAAAAAAAUAAABIAAkAAAAAAAUAAABJAP7/AAAAAAUAAABBAAcAAAABAAUAAAAvAP//AAAAAAUAAAAwAP//AAAAAAUAAAAxAP//AAAAAAUAAAAyAP//AAAAAAUAAAAzAP//AAAAAAUAAAA0AP//AAAAAAUAAAAvAAUAAAABAAUAAAAwAAUAAAABAAUAAAAxAAUAAAABAAUAAAAyAAUAAAABAAUAAAAzAAUAAAABAAUAAAA0AAUAAAABAAUAAAA=")
+tile_set = SubResource("TileSet_2fcbi")
+
+[node name="Ground" type="TileMapLayer" parent="Level" unique_id=273877676]
+use_parent_material = true
+tile_map_data = PackedByteArray("AAAAAAoAAAADAAEAAAABAAoAAAADAAEAAAACAAoAAAADAAEAAAADAAoAAAADAAEAAAAEAAoAAAADAAEAAAAFAAoAAAADAAEAAAAGAAoAAAADAAEAAAAHAAoAAAADAAEAAAAIAAoAAAADAAEAAAAJAAoAAAADAAEAAAAKAAoAAAADAAEAAAALAAoAAAADAAEAAAAMAAoAAAADAAEAAAANAAoAAAADAAEAAAAOAAoAAAADAAEAAAAPAAoAAAADAAEAAAAQAAoAAAADAAEAAAARAAoAAAADAAEAAAASAAoAAAADAAEAAAATAAoAAAADAAEAAAAUAAoAAAADAAEAAAAVAAoAAAADAAEAAAAWAAoAAAADAAEAAAAXAAoAAAADAAEAAAAYAAoAAAADAAEAAAAZAAoAAAADAAEAAAAaAAoAAAADAAEAAAAcAAoAAAADAAEAAAAeAAoAAAADAAEAAAAdAAoAAAADAAEAAAAbAAoAAAADAAEAAAAfAAoAAAADAAEAAAAgAAoAAAADAAEAAAAhAAoAAAADAAEAAAAiAAoAAAADAAEAAAAjAAoAAAADAAEAAAAkAAoAAAADAAEAAAAlAAoAAAADAAEAAAAmAAoAAAADAAEAAAAnAAoAAAADAAEAAAApAAoAAAADAAEAAAAoAAoAAAADAAEAAAAqAAoAAAADAAEAAAArAAoAAAADAAEAAAAsAAoAAAADAAEAAAAtAAoAAAADAAEAAAD//woAAAADAAEAAAD//wkAAAADAAEAAAD//wgAAAADAAEAAAD//wcAAAADAAEAAAD//wYAAAADAAEAAAD//wUAAAADAAEAAAD//wQAAAADAAEAAAD//wMAAAADAAEAAAD//wIAAAADAAEAAAD//wEAAAADAAEAAAD//wAAAAAAAAEAAABAAAgAAAADAAEAAABAAAcAAAADAAEAAABAAAYAAAADAAEAAABAAAUAAAADAAEAAABAAAQAAAADAAEAAABAAAMAAAADAAEAAABAAAIAAAADAAEAAABAAAEAAAADAAEAAABAAAAAAAAAAAEAAAAAAAQAAAAAAAEAAAAAAAUAAAADAAEAAAAAAAYAAAADAAEAAAAAAAkAAAADAAEAAAAAAAgAAAADAAEAAAAAAAcAAAADAAEAAAABAAYAAAAAAAEAAAABAAcAAAADAAEAAAABAAgAAAADAAEAAAABAAkAAAADAAEAAAACAAkAAAADAAEAAAACAAgAAAADAAEAAAACAAcAAAAAAAEAAAADAAgAAAADAAEAAAAEAAgAAAADAAEAAAAFAAgAAAADAAEAAAAGAAgAAAADAAEAAAAHAAgAAAADAAEAAAAIAAgAAAADAAEAAAAJAAgAAAADAAEAAAAKAAgAAAADAAEAAAAKAAkAAAADAAEAAAAJAAkAAAADAAEAAAAIAAkAAAADAAEAAAAHAAkAAAADAAEAAAAGAAkAAAADAAEAAAAFAAkAAAADAAEAAAAEAAkAAAADAAEAAAADAAkAAAADAAEAAAAGAAcAAAAAAAEAAAAHAAcAAAADAAEAAAAHAAYAAAAAAAEAAAAIAAYAAAADAAEAAAAIAAUAAAAAAAEAAAAJAAUAAAADAAEAAAAJAAQAAAAAAAEAAAAKAAQAAAADAAEAAAAKAAMAAAAAAAEAAAAIAAcAAAADAAEAAAAJAAcAAAADAAEAAAAKAAcAAAADAAEAAAAKAAUAAAADAAEAAAAKAAYAAAADAAEAAAAJAAYAAAADAAEAAAANAAMAAAACAAQAAAAOAAMAAAACAAQAAAALAAkAAAADAAEAAAAMAAkAAAADAAEAAAANAAkAAAADAAEAAAAOAAkAAAADAAEAAAAPAAkAAAADAAEAAAAQAAkAAAADAAEAAAAQAAgAAAADAAEAAAAPAAgAAAADAAEAAAAOAAgAAAADAAEAAAANAAgAAAADAAEAAAAMAAgAAAADAAEAAAALAAgAAAADAAEAAAALAAYAAAAAAAEAAAALAAcAAAADAAEAAAATAAQAAAAAAAEAAAATAAUAAAADAAEAAAAUAAUAAAAAAAEAAAASAAgAAAADAAEAAAASAAkAAAADAAEAAAARAAkAAAADAAEAAAARAAgAAAADAAEAAAATAAYAAAADAAEAAAATAAcAAAADAAEAAAATAAgAAAADAAEAAAATAAkAAAADAAEAAAAUAAkAAAADAAEAAAAUAAgAAAADAAEAAAAUAAcAAAADAAEAAAAUAAYAAAADAAEAAAAMAAcAAAAFAAAAAAANAAcAAAAFAAAAAAAOAAcAAAAFAAAAAAAPAAcAAAAFAAAAAAAQAAcAAAAFAAAAAAARAAcAAAAFAAAAAAASAAcAAAAFAAAAAAAWAAcAAAACAAQAAAAZAAcAAAACAAQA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")
+tile_set = SubResource("TileSet_ywwrl")
+
+[node name="SpawnPoint" type="Marker2D" parent="Level" unique_id=399136436]
+unique_name_in_owner = true
+position = Vector2(232, 328)
+
+[node name="LevelFinishDoor" parent="Level" unique_id=172159834 instance=ExtResource("5_peesg")]
+position = Vector2(4016, 16)
+next_scene = ExtResource("6_lndkr")
+
+[node name="TutorialText" type="Node2D" parent="." unique_id=1174800572]
+
+[node name="Credits" type="Label" parent="TutorialText" unique_id=2097311660]
+offset_left = 2417.0
+offset_top = 560.0
+offset_right = 2695.0
+offset_bottom = 686.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("6_aitf4")
+theme_override_font_sizes/font_size = 32
+text = "→"
+horizontal_alignment = 1
+
+[node name="Credits2" type="Label" parent="TutorialText" unique_id=1310087905]
+offset_left = 2258.0
+offset_top = 147.0
+offset_right = 2536.0
+offset_bottom = 273.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("6_aitf4")
+theme_override_font_sizes/font_size = 32
+text = "↓
+"
+horizontal_alignment = 1
+
+[node name="UserInterface" type="CanvasLayer" parent="." unique_id=1565606148]
+
+[node name="GameUI" type="Control" parent="UserInterface" unique_id=1954725858]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -475.0
+offset_right = 2950.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_kqysg")
+
+[node name="Score" type="Control" parent="UserInterface/GameUI" unique_id=1088050650]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreTexture" type="TextureRect" parent="UserInterface/GameUI/Score" unique_id=146458065]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 36.0
+offset_top = 491.0
+offset_right = 136.0
+offset_bottom = 591.0
+stretch_mode = 4
+
+[node name="ScoreTexture" type="TextureRect" parent="UserInterface/GameUI/Score/ScoreTexture" unique_id=1743141254]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 28.0
+offset_right = 88.0
+offset_bottom = 78.0
+texture = SubResource("AtlasTexture_3xfg0")
+stretch_mode = 4
+
+[node name="ScoreLabel" type="Label" parent="UserInterface/GameUI/Score" unique_id=873471103]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 127.0
+offset_top = 522.0
+offset_right = 172.0
+offset_bottom = 564.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("6_aitf4")
+theme_override_font_sizes/font_size = 32
+text = "x 3"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=616379916]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1527823888]
+offset_left = -65.0
+offset_top = -1753.0
+offset_right = 4817.738
+offset_bottom = 763.0
+texture = ExtResource("9_lndkr")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Enemy" parent="." unique_id=1799498146 instance=ExtResource("10_7qsfn")]
+position = Vector2(2986, 168)
+
+[node name="Enemy2" parent="." unique_id=695647064 instance=ExtResource("10_7qsfn")]
+position = Vector2(3051, 487)
+
+[node name="Enemy3" parent="." unique_id=1329185006 instance=ExtResource("10_7qsfn")]
+position = Vector2(4135, -23)

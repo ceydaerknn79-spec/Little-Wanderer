@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bbcam73xgfhpo"]
+
+[ext_resource type="Script" uid="uid://dkwfiw7het3ah" path="res://Scenes/Prefabs/enemy.gd" id="1_5f3i6"]
+[ext_resource type="Texture2D" uid="uid://c78x0xhtyc1gb" path="res://Assets/Sevimli Dikenli Mantar Düşmanı Spritesheet.png" id="2_pe7bt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ytpux"]
+atlas = ExtResource("2_pe7bt")
+region = Rect2(325, 8, 253, 236)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_07cr6"]
+atlas = ExtResource("2_pe7bt")
+region = Rect2(560, 8, 253, 232)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a801k"]
+atlas = ExtResource("2_pe7bt")
+region = Rect2(813, 8, 253, 232)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clneh"]
+atlas = ExtResource("2_pe7bt")
+region = Rect2(1066, 8, 253, 232)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ir8wp"]
+atlas = ExtResource("2_pe7bt")
+region = Rect2(1319, 8, 253, 232)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0x4c5"]
+atlas = ExtResource("2_pe7bt")
+region = Rect2(1572, 8, 253, 232)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8dx7i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ytpux")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_07cr6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a801k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clneh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ir8wp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0x4c5")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b14k2"]
+radius = 27.0
+height = 54.0
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1799498146 groups=["Traps"]]
+collision_layer = 2
+script = ExtResource("1_5f3i6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=983087845]
+scale = Vector2(0.3, 0.3)
+sprite_frames = SubResource("SpriteFrames_8dx7i")
+animation = &"walk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=997652072]
+position = Vector2(-6, -2)
+shape = SubResource("CapsuleShape2D_b14k2")

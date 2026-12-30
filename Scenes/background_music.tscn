@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ch1p82s2myi3t"]
+
+[ext_resource type="AudioStream" uid="uid://chpj0jdq33jr1" path="res://Assets/Sound/inono777-game-8-bit-399898.mp3" id="1_pu4hd"]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" unique_id=1965684570]
+stream = ExtResource("1_pu4hd")
+volume_db = -15.134
+autoplay = true

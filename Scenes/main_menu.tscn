@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://kwr0q1xfa7qy"]
+
+[ext_resource type="Script" uid="uid://dlib4euh7sup6" path="res://Scenes/main_menu.gd" id="1_48xlc"]
+[ext_resource type="Texture2D" uid="uid://cxpi4bsgg3vpe" path="res://Assets/Background/Alacakaranlıkta küçük gezgin.png" id="2_48xlc"]
+
+[node name="MainMenu" type="Control" unique_id=803269783]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_48xlc")
+
+[node name="Background" type="TextureRect" parent="." unique_id=588745884]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_48xlc")
+expand_mode = 1
+stretch_mode = 6
